@@ -40,7 +40,14 @@
 	},
 	"HookHandlers": {
 		"main": {
-			"class": "PropertySuggester\\Hooks"
+			"class": "PropertySuggester\\Hooks",
+			"services": [
+				"ExtensionRegistry",
+				"WikibaseRepo.EntityNamespaceLookup"
+			],
+			"optional_services": [
+				"MobileFrontend.Context"
+			]
 		},
 		"schema": {
 			"class": "PropertySuggester\\SchemaHooks"

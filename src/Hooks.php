@@ -2,15 +2,15 @@
 
 namespace PropertySuggester;
 
-use MediaWiki\MediaWikiServices;
 use MediaWiki\Output\Hook\BeforePageDisplayHook;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\ResourceLoader\Hook\ResourceLoaderRegisterModulesHook;
 use MediaWiki\ResourceLoader\ResourceLoader;
 use MediaWiki\Skin\Skin;
+use MobileContext;
 use Wikibase\DataModel\Entity\Item;
-use Wikibase\Repo\WikibaseRepo;
+use Wikibase\Lib\Store\EntityNamespaceLookup;
 
 /**
  * @author BP2013N2
@@ -20,6 +20,13 @@ final class Hooks implements
 	BeforePageDisplayHook,
 	ResourceLoaderRegisterModulesHook
 {
+
+	public function __construct(
+		private readonly ExtensionRegistry $extensionRegistry,
+		private readonly EntityNamespaceLookup $entityNamespaceLookup,
+		private readonly ?MobileContext $mobileContext,
+	) {
+	}
 
 	/**
 	 * Handler for the BeforePageDisplay hook, injects special behaviour
@@ -33,20 +40,16 @@ final class Hooks implements
 			return;
 		}
 
-		$entityNamespaceLookup = WikibaseRepo::getEntityNamespaceLookup();
-		$itemNamespace = $entityNamespaceLookup->getEntityNamespace( Item::ENTITY_TYPE );
+		$itemNamespace = $this->entityNamespaceLookup->getEntityNamespace( Item::ENTITY_TYPE );
 
 		if ( $out->getTitle() === null || $out->getTitle()->getNamespace() !== $itemNamespace ) {
 			return;
 		}
 
-		if ( ExtensionRegistry::getInstance()->isLoaded( 'MobileFrontend' ) ) {
-			$services = MediaWikiServices::getInstance();
-			if ( $services->getService( 'MobileFrontend.Context' )->shouldDisplayMobileView() ) {
-				// Wikibase currently does not support editing statements on mobile,
-				// so no need for PropertySuggester either.
-				return;
-			}
+		if ( $this->mobileContext !== null && $this->mobileContext->shouldDisplayMobileView() ) {
+			// Wikibase currently does not support editing statements on mobile,
+			// so no need for PropertySuggester either.
+			return;
 		}
 
 		$out->addModules( 'propertySuggester.suggestions' );
@@ -75,9 +78,9 @@ final class Hooks implements
 			],
 		];
 
-		if ( ExtensionRegistry::getInstance()->isLoaded( 'EventLogging' ) ) {
+		if ( $this->extensionRegistry->isLoaded( 'EventLogging' ) ) {
 			$module['dependencies'][] = 'ext.eventLogging';
-			$schemas = ExtensionRegistry::getInstance()->getAttribute( 'EventLoggingSchemas' );
+			$schemas = $this->extensionRegistry->getAttribute( 'EventLoggingSchemas' );
 			$clientSchema = $schemas['PropertySuggesterClientSidePropertyRequest'];
 			$module['packageFiles'][3]['content']['PropertySuggesterClientSidePropertyRequest'] = $clientSchema;
 		}

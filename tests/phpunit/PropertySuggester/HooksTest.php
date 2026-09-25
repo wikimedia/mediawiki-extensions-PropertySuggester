@@ -17,6 +17,14 @@ use Wikibase\Repo\WikibaseRepo;
  * @group Wikibase
  */
 class HooksTest extends MediaWikiIntegrationTestCase {
+	private function newInstance(): Hooks {
+		$services = $this->getServiceContainer();
+		return new Hooks(
+			$services->getExtensionRegistry(),
+			WikibaseRepo::getEntityNamespaceLookup(),
+			null,
+		);
+	}
 
 	public function testOnBeforePageDisplay_resourceLoaderModuleAdded() {
 		$title = self::getTitleForId( new ItemId( 'Q1' ) );
@@ -25,7 +33,7 @@ class HooksTest extends MediaWikiIntegrationTestCase {
 		$output = $context->getOutput();
 		$skin = $context->getSkin();
 
-		( new Hooks )->onBeforePageDisplay( $output, $skin );
+		$this->newInstance()->onBeforePageDisplay( $output, $skin );
 
 		$this->assertContains( 'propertySuggester.suggestions', $output->getModules() );
 	}
@@ -38,7 +46,7 @@ class HooksTest extends MediaWikiIntegrationTestCase {
 		$output = $context->getOutput();
 		$skin = $context->getSkin();
 
-		( new Hooks )->onBeforePageDisplay( $output, $skin );
+		$this->newInstance()->onBeforePageDisplay( $output, $skin );
 
 		$this->assertNotContains( 'propertySuggester.suggestions', $output->getModules() );
 	}
