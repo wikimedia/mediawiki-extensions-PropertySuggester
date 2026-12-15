@@ -1,0 +1,25 @@
+{
+	"@metadata": {
+		"authors": [
+			"Vajotwo"
+		]
+	},
+	"apihelp-wbsgetsuggestions-summary": "Moduło API par otèner conseji su altre proprietà da zontar a na entità Wikibase. El moduło API el xe principalmente destinà al componente dei conseji quando che l’utensa ła canbia entità Wikibase.",
+	"apihelp-wbsgetsuggestions-example-1": "Otien conseji par l’entità Q4",
+	"apihelp-wbsgetsuggestions-example-2": "Otien conseji par l’entità Q4 da rango 10 a 15",
+	"apihelp-wbsgetsuggestions-example-3": "Otien conseji par ła conbinasion de proprietà P21 e P31",
+	"apihelp-wbsgetsuggestions-example-4": "Otien conseji pai cuałifegadori doparà co P21",
+	"apihelp-wbsgetsuggestions-example-5": "Otien conseji par łe referense doparà co P21",
+	"apihelp-wbsgetsuggestions-param-context": "Ełemento, referensa o cuałifegador.",
+	"apihelp-wbsgetsuggestions-param-continue": "Offset da cui continuar na reserca.",
+	"apihelp-wbsgetsuggestions-param-entity": "Conseja proprietà par l’entità indicà, in baze a l’elenco de proprietà ezistenti de l’entità.",
+	"apihelp-wbsgetsuggestions-param-include": "Cuałe conseji includar: de predefinìo, sarà consejà soło łe proprietà che łe podarìa èsar zontà (mìa deprecà, mìa za prezenti).",
+	"apihelp-wbsgetsuggestions-param-language": "Łéngua del rizultato.",
+	"apihelp-wbsgetsuggestions-param-limit": "Nùmaro màsimo de rizultati.",
+	"apihelp-wbsgetsuggestions-param-properties": "Conseja altre proprietà par l’elenco de proprietà indicà.",
+	"apihelp-wbsgetsuggestions-param-search": "Serca sto testo.",
+	"apihelp-wbsgetsuggestions-param-size": "Indica el nùmaro de conseji da tornar.",
+	"apihelp-wbsgetsuggestions-param-types": "Conseja altre proprietà par l’elenco de tipi indicà (sti vałori i xe conpagni a cuełi che vien racołti tramite classifyingPropertyIds se na entità ła xe fornìa inte ła ciamada a l’API). Se dopara insieme al paràmetro properties.",
+	"propertysuggester-wbsgetsuggestions-either-entity-or-properties": "Fornisi o el paràmetro de ID de entità «entity» o un elenco de proprietà «properties»",
+	"apihelp-wbsgetsuggestions-param-event": "ID de l’evento doparà par far corispóndar i eventi rejistrà łado cliente e łado server."
+}
