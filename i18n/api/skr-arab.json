@@ -1,0 +1,25 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"apihelp-wbsgetsuggestions-summary": "Wikibase ہستی وچ شامل کرݨ کیتے اضافی خصوصیات دی تجویزاں گھنݨ کیتے API ماڈیول۔ API ماڈیول واپس کیتی گئی تجویز دی قسم دی وضاحت کیتے \"include\" پیرامیٹر ورتیندا ہے، جیڑھا ایہ وی ݙس سڳدا ہے جو واپس کیتیاں گئیاں تجویزاں کہڑے ذریعے توں آندیاں ہن۔",
+	"apihelp-wbsgetsuggestions-example-1": "شے Q4 کیتے تجویزاں گھنو",
+	"apihelp-wbsgetsuggestions-example-2": "شے Q4 کیتے درجہ 10 توں 15 تک تجویزاں گھنو",
+	"apihelp-wbsgetsuggestions-example-3": "خاصیت مجموعہ P21 تے P31 کیتے تجویزاں گھنو",
+	"apihelp-wbsgetsuggestions-example-4": "انہاں اہل کنندیاں کیتے تجویزاں گھنو جیہڑے P21 نال ورتے ویندن",
+	"apihelp-wbsgetsuggestions-example-5": "انہاں حوالياں کیتے تجویزاں گھنو جیہڑے P21 نال ورتے ویندن",
+	"apihelp-wbsgetsuggestions-param-context": "یا شے، حوالہ یا اہل کنندہ۔",
+	"apihelp-wbsgetsuggestions-param-continue": "او آف سیٹ جتھوں تلاش جاری رکھݨی ہے۔",
+	"apihelp-wbsgetsuggestions-param-entity": "ݙتی گئی شے کیتے خصوصیات تجویز کرو، موجودہ خصوصیات دی فہرست تے مبنی جیہڑی شے کول ہے۔",
+	"apihelp-wbsgetsuggestions-param-include": "کہڑیاں تجویزاں شامل کرݨیاں ہن: بطور ڈیفالٹ صرف او خصوصیات جیڑھیاں شامل کیتیاں ونڄ سڳدیاں ہن (متروک کائنی، ہݨ تئیں ہستی تے موجود کائنی) واپس کیتیاں ویندیاں ہن۔ <var>all</var> مقرر کرݨ نال ساریاں تجویز کیتیاں گئیاں خصوصیات شامل تھی ویندیاں ہن، بھانویں او متروک ہوون یا ہستی تے پہلے توں موجود ہوون۔",
+	"apihelp-wbsgetsuggestions-param-language": "نتیجے کیتے زبان۔",
+	"apihelp-wbsgetsuggestions-param-limit": "نتائج دی ودھ توں ودھ تعداد۔",
+	"apihelp-wbsgetsuggestions-param-properties": "ݙتی گئی خصوصیات دی فہرست کیتے ٻیاں خصوصیات تجویز کرو۔",
+	"apihelp-wbsgetsuggestions-param-search": "ایں متن کیتے تلاش کرو۔",
+	"apihelp-wbsgetsuggestions-param-size": "واپس کرݨ آلیاں تجویزاں دی تعداد مقرر کرو۔",
+	"apihelp-wbsgetsuggestions-param-types": "ݙتی گئی قسماں دی فہرست کیتے اضافی خصوصیات تجویز کرو (ایہ قدراں اوہناں دے برابر ہن جیڑھیاں \"P31\" قدراں دے طور تے ورتیاں ویسن)۔",
+	"propertysuggester-wbsgetsuggestions-either-entity-or-properties": "یا شے آئی ڈی پیرامیٹر 'entity' ݙیوو یا خصوصیات 'properties' دی فہرست",
+	"apihelp-wbsgetsuggestions-param-event": "کلائنٹ تے سرور پاسے ریکارڈ کیتے گئے واقعات ملاوݨ کیتے ورتی گئی واقعہ آئی ڈی۔"
+}
